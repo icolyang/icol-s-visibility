@@ -49,10 +49,55 @@ body,button,#vote input,.q h2,.detail b,small,.mono{font-family:Consolas,'Micros
 <style>
 #factors{padding:36px 0 54px;border-bottom:1px solid #333;margin-bottom:48px;scroll-margin-top:24px}#factors h2{margin:16px 0 10px;line-height:1.45}#factors p{line-height:1.85;color:#bbb}#factors .radarLayout{display:grid;grid-template-columns:1.45fr 1fr;gap:3%;align-items:center;margin:24px 0}#factors svg{width:100%;display:block;overflow:visible;background:radial-gradient(ellipse at center,rgba(55,18,90,.18),transparent 63%)}#factors .keys{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#factors .keys button{border:1px solid #434343;border-radius:30px;padding:7px 14px;font-size:13px}#factors .keys button[aria-pressed=false]{opacity:.55}#factors .keys button[aria-pressed=true]{background:#141414;color:white}#factors .keys i{display:inline-block;width:24px;border-top:2px solid #c59aff;vertical-align:middle;margin-right:8px}#factors .keys button+button i{border-top:2px dashed #ff897c}#factors .series.off{opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){#factors .series,#factors .keys button{transition:opacity .42s cubic-bezier(.22,.61,.36,1),background-color .3s}#vote input{transition:border-color .25s,background-color .25s}#vote input:focus{border-color:#ddd;background-color:#17141c}}#factors .gridLine{stroke:#4b3c58;stroke-opacity:.72}#factors .particle{animation:radarParticle 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}#factors .particle:nth-child(3n){animation-delay:-.8s}#factors .particle:nth-child(4n){animation-delay:-1.5s}@keyframes radarParticle{from{opacity:.25}to{opacity:1}}@media(prefers-reduced-motion:reduce){#factors .particle{animation:none}}@media(max-width:880px){#factors .radarLayout{display:block}#factors table{margin-top:24px}#factors svg{max-width:550px;margin:auto}}
 </style>
-<div class="slot" style="--n:1"><section class="sheet raised" id="factors" aria-labelledby="factorTitle"><h2 id="factorTitle">七因素权重</h2>
+<style>
+#stack #factors{padding:clamp(20px,4svh,44px) 4vw;align-items:center}
+#factors .chapters{display:flex;gap:clamp(14px,4vw,46px);margin:0 auto 2svh;border-bottom:1px solid #ffffff26}
+.chapters button{font-size:clamp(13px,1.25vw,16px);padding:10px 2px;color:#c4b8d1;white-space:nowrap;border-bottom:2px solid transparent}
+.chapters button[aria-pressed=true]{background:none;color:white;border-color:#cdadff}
+#stack #factorTitle{font-size:clamp(19px,min(3vw,4svh),38px);margin:0 0 1svh;text-wrap:balance}
+#stories{width:min(100%,1040px);display:grid;align-items:center;min-width:0}
+#stories>div{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .34s,transform .4s,visibility 0s .4s}
+#stories>div.livePlot{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+#stack #stories .radarLayout{width:min(100%,62svh)}
+#stories .caption{text-align:center;font:13px/1.55 system-ui;color:#c8bfd7;margin:1.2svh 0}
+#stories .readout{display:block;text-align:center;min-height:2em;font:500 clamp(13px,1.5vw,16px)/1.6 system-ui;color:#f1e9ff;margin-top:1svh}
+#factors #river{display:block;width:min(100%,122svh);margin:auto;overflow:visible;font-family:system-ui,sans-serif}
+#river .stream{cursor:pointer;transition:opacity .24s;outline:none}
+#river .changeWake{fill:none;opacity:.26;pointer-events:none;filter:drop-shadow(0 0 4px #ff586f)}
+#river .flowNode,#river .ends{transition:opacity .24s}
+#river .fibres{fill:none;pointer-events:none;stroke-linecap:round;transform:translateY(var(--steer,0px));transition:transform .35s ease-out}
+@media(prefers-reduced-motion:reduce){#river .fibres{transform:none}#river .tunnelPulse,#river .wave{display:none}}
+#river .tunnelPulse{fill:none;stroke-linecap:round;animation:lightTunnelPulse var(--period) linear var(--delay) infinite paused;pointer-events:none}
+#flowPanel.livePlot #river.running .tunnelPulse{animation-play-state:running}
+@keyframes lightTunnelPulse{to{stroke-dashoffset:-100}}
+#river .wave{fill:none;opacity:0;stroke-dasharray:2 118;stroke-linecap:butt;pointer-events:none}
+#river .surging .wave{animation:surgeFlow 1.05s ease-out 1 both paused}
+#flowPanel.livePlot #river.running .surging .wave{animation-play-state:running}
+@keyframes surgeFlow{0%{opacity:0;stroke-dashoffset:2}12%{opacity:.88}80%{opacity:.55}100%{opacity:0;stroke-dashoffset:-100}}
+#river .stream:focus-visible{filter:brightness(1.3)}
+#river .flowNode{cursor:pointer;outline:none}#river .flowNode:hover text,#river .flowNode:focus text{fill:#fff;font-weight:750;text-decoration:underline;text-decoration-color:#ffab9c;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){#river .tunnelPulse,#river .wave{animation:none}}
+#blocks{width:min(100%,770px);margin:auto;font-family:system-ui}
+#blocks label{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#eee;cursor:pointer}
+#blocks input{accent-color:#bc8cf2}
+#blockRows{margin:2svh 0;display:grid;gap:clamp(7px,1.65svh,20px)}
+#blockRows>div{display:grid;grid-template-columns:9em 1fr 3em;align-items:center;gap:1em;font-size:clamp(12px,1.35vw,16px)}
+#blockRows b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+#blockRows i{height:16px;background:#ffffff20;mask:radial-gradient(circle,#000 1.35px,transparent 1.6px) 0 0/5px 5px}
+#blockRows em{display:block;height:100%;background:linear-gradient(90deg,#997aff,#dc9cff 52%,#ff897d);background-size:var(--size) 100%;transition:width .55s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:600px){#blockRows>div{grid-template-columns:8em 1fr 3em;gap:.5em}#stories .caption{font-size:12px}#factors .chapters{gap:4vw}}
+@media(prefers-reduced-motion:reduce){#stories *{transition:none!important}}
+</style>
+<div class="slot" style="--n:1"><section class="sheet raised" id="factors" aria-labelledby="factorTitle">
+<div class="chapters" role="group" aria-label="切换问卷图表"><button aria-pressed="true" aria-controls="flowPanel">首因流向</button><button aria-pressed="false" aria-controls="blockPanel">现实阻碍</button><button aria-pressed="false" aria-controls="radarPanel">七因素权重</button></div>
+<h2 id="factorTitle">首次出游时，经济成本与风光并列首位</h2>
+<div id="stories">
+<div id="flowPanel" class="livePlot"><svg id="river" aria-label="理想与实际的首要因素流向，选择左侧查看去向，选择右侧查看来源" role="group"></svg></div>
+<div id="blockPanel" inert><div id="blocks"><label><input id="strictCount" type="checkbox">排除超过 3 项的 8 份回答</label><div id="blockRows"></div><div class="caption" id="blockNote"></div></div></div>
+<div id="radarPanel" inert>
 <div class="radarLayout"><div><svg id="factorPlot" viewBox="0 0 580 474" role="img" aria-label="七因素相对权重雷达图，中心为零，外圈为百分之二十，30 份配对问卷"></svg>
 <div class="keys"><button aria-pressed="true" aria-controls="factorPlot"><i></i>理想目的地</button><button aria-pressed="true" aria-controls="factorPlot"><i></i>首次实际出游</button></div></div>
-</div><output id="value"></output></section></div>
+</div><output id="value"></output></div></div></section></div>
 <script>
 (()=>{
  const names=['经济成本','亲友关系','社交媒体','演出文娱','人文与自然风光','目的地安全感','交通与时间成本'];
@@ -77,6 +122,71 @@ body,button,#vote input,.q h2,.detail b,small,.mono{font-family:Consolas,'Micros
  const positions=[[290,29],[470,107],[522,300],[399,451],[181,451],[63,300],[110,107]];
  names.forEach((name,i)=>{const [x,y]=positions[i];html+=`<text class="axisName" x="${x}" y="${y}" text-anchor="middle" font-size="18" fill="#ccc" style="cursor:pointer">${name}</text>`});
  plot.innerHTML=html;
+ const by=id=>document.getElementById(id),tabs=[...document.querySelectorAll('.chapters button')];
+ const headlines=[by('factorTitle').textContent,'时间比预算多被提及 2 次','七因素权重'];
+ let page=0;
+ function showChart(i){page=i;by('factorTitle').textContent=headlines[i];tabs.forEach((btn,j)=>{btn.setAttribute('aria-pressed',String(i===j));const panel=by(btn.getAttribute('aria-controls'));panel.inert=i!==j;panel.classList.toggle('livePlot',i===j)})}
+ tabs.forEach((btn,i)=>btn.onclick=()=>showChart(i));
+ const river=by('river'),small=matchMedia('(max-width:600px)');
+ const factors=['自然与人文风光','亲友关系','演出文娱','经济成本','目的地安全感','交通与时间成本'];
+ const links=[[0,0,8],[0,1,5],[0,2,3],[0,3,2],[0,5,1],[1,1,2],[1,2,1],[2,2,1],[3,3,5],[4,3,1],[5,4,1]];
+ function drawRiver(){
+  const m=small.matches,w=m?400:960,l=m?108:184,r=w-l,u=m?7:9,gap=m?27:20,fs=m?14:18;
+  river.setAttribute('viewBox',`0 0 ${w} ${65+30*u+gap*5}`);
+  const offsets=[[],[]],short=['人文风光','亲友','演出文娱','经济成本','安全感','交通时间'];let nodes='',bands='';
+  for(let c=0;c<2;c++){
+   const x=c?r:l,color=c?'#ffaf9e':'#d4b9ff',attr=`x="${x+(c?14:-14)}" text-anchor="${c?'start':'end'}" font-size="${fs}"`;
+   nodes+=`<text ${attr} y="23" fill="${color}" font-weight="700">${c?'首次自主出游':'理想目的地'}</text>`;
+   let y=46;factors.forEach((name,i)=>{const n=links.reduce((s,t)=>s+(t[c]===i?t[2]:0),0),h=n*u;
+    offsets[c][i]=y;
+    nodes+=`<g class="flowNode" data-side="${c}" data-factor="${i}" tabindex="0" role="button" aria-label="${c?'查看来源':'查看去向'}：${name}"><rect x="${c?x-5:0}" y="${y+h/2-14}" width="${l+5}" height="28" fill="transparent"/><text ${attr} y="${y+h/2}" dominant-baseline="middle" font-weight="${c?650:450}" fill="#f7f5ff">${m?short[i]:name}</text></g>`;
+    y+=h+gap});
+  }
+  const curve=(a,b,z=0)=>`M${l} ${a}C${w*.49} ${a+z} ${w*.51} ${b-z} ${r} ${b}`;
+  links.forEach(([i,j,n],k)=>{
+   const a=offsets[0][i],b=offsets[1][j],h=n*u,hue=`url(#${i===j?'kept':'shifted'})`;offsets[0][i]+=h;offsets[1][j]+=h;
+   const band=`${curve(a,b)}v${h}C${w*.51} ${b+h} ${w*.49} ${a+h} ${l} ${a+h}Z`,changed=i!==j;
+   const tint=changed?'#ff786d':'#b8a0ff',bright=changed?1:.48,baseline=curve(a+h/2,b+h/2);
+   nodes+=`<g pointer-events="none" class="ends"><rect x="${l-3}" y="${a}" width="6" height="${h}" fill="${tint}" opacity="${bright}"/><rect x="${r-3}" y="${b}" width="8" height="${h}" fill="${tint}" opacity="${bright}"/></g>`;
+   let lines='';for(let t=0;t<2*n;t++){
+    const y=(t+.5)*u/2,d=curve(a+y,b+y,Math.sin(t+k)*Math.min(h*.09,3)),period=2.3+((t*5+k)%7)*.18,phase=(t*.618+k*.381)%1;
+    lines+=`<g class="fibres"><path d="${d}" stroke="${hue}" opacity="${changed?.65:.32}" stroke-width="${changed?1.15:.75}"/>`;
+    if(t%2===k%2)for(const [len,size,alpha,color] of [[13,3.3,.2,hue],[7,2.3,.54,hue],[2.8,1.7,.86,changed?'#ffd3d7':'#eddcff'],[.65,1.8,1,'#fff']])lines+=`<path class="tunnelPulse" pathLength="100" d="${d}" stroke="${color}" stroke-width="${size}" opacity="${alpha*bright}" stroke-dasharray="${len} ${100-len}" style="--period:${period}s;--delay:${-period*(phase+1-len/100)}s"/>`;
+    lines+='</g>';
+   }
+   const tail=changed?`<path class="changeWake" d="${baseline}" stroke="#ff746d" stroke-width="${Math.max(1.3,Math.min(7,h*.2))}"/>`:'';
+   bands+=`<g class="stream ${changed?'changed':'steady'}" role="button" tabindex="0" aria-label="${factors[i]} → ${factors[j]} · ${changed?'首因改变':'首因不变'} · ${n} 人" data-height="${h}"><clipPath id="flowClip${k}"><path d="${band}"/></clipPath><g clip-path="url(#flowClip${k})"><path d="${band}" fill="${hue}" opacity="${changed?.25:.10}"/>${tail}${lines}<path class="wave" pathLength="100" d="${baseline}" stroke="#fff1fc" stroke-width="${h*1.4}"/></g><path class="flowBand" d="${band}" fill="none" pointer-events="all"/></g>`;
+  });
+  const axis=`gradientUnits="userSpaceOnUse" x1="${l}" x2="${r}"`;
+  river.innerHTML=`<defs><linearGradient id="kept" ${axis}><stop stop-color="#ae74ff"/><stop offset="1" stop-color="#ddaaff"/></linearGradient><linearGradient id="shifted" ${axis}><stop stop-color="#ff60b1"/><stop offset=".55" stop-color="#ff5784"/><stop offset="1" stop-color="#ff906c"/></linearGradient></defs>${bands}${nodes}`;
+  const paths=[...river.querySelectorAll('.stream')];
+  const labels=[...river.querySelectorAll('.flowNode')],ends=[...river.querySelectorAll('.ends')];
+  function highlight(el){
+   const side=el?.dataset.side,idx=Number(el?.dataset.factor);
+   const active=paths.map((p,k)=>!el||(side!=null?links[k][side]===idx:paths[k]===el));
+   paths.forEach((p,k)=>{p.style.opacity=active[k]?'1':'.055';p.style.filter=el?(p.classList.contains('changed')?'saturate(1.45) brightness(1.12)':'saturate(.65)'):'none';ends[k].style.opacity=active[k]?'1':'.055'});
+   labels.forEach(q=>q.style.opacity=links.some((v,k)=>active[k]&&v[q.dataset.side]===+q.dataset.factor)?'1':'.28');
+  }
+  labels.forEach(q=>{q.onpointerenter=q.onfocus=q.onclick=()=>highlight(q);q.onblur=()=>highlight(null);q.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();highlight(q)}if(e.key==='Escape')highlight(null)}});
+  paths.forEach(p=>{
+   p.onpointerenter=p.onfocus=()=>highlight(p);p.onblur=()=>highlight(null);
+   p.onpointermove=e=>{if(e.pointerType!=='mouse')return;const rect=p.querySelector('.flowBand').getBoundingClientRect();p.style.setProperty('--steer',((e.clientY-rect.top)/Math.max(1,rect.height)-.5)*Math.min(8,+p.dataset.height*.3)+'px')};
+   p.onpointerleave=()=>p.style.removeProperty('--steer');
+   p.onclick=()=>{highlight(p);paths.forEach(q=>q.classList.remove('surging'));void p.getBoundingClientRect();p.classList.add('surging')};
+   p.onanimationend=e=>{if(e.animationName==='surgeFlow')p.classList.remove('surging')};
+   p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();p.onclick()}if(e.key==='Escape'){highlight(null);p.classList.remove('surging')}};
+  });river.onpointerleave=e=>{if(e.pointerType==='mouse')highlight(null)};highlight(null);
+ }
+ drawRiver();small.addEventListener('change',drawRiver);
+ new IntersectionObserver(([entry])=>river.classList.toggle('running',entry.isIntersecting)).observe(river);
+ const obstacles=[['假期不足或时间难安排',28,21],['经济预算不足',26,18],['距离远或交通成本高',18,11],['缺少合适的同行伙伴',17,13],['签证或证件手续不便',9,6],['担心当地安全',5,2],['亲友不支持',4,1],['语言或信息障碍',3,1],['其他',1,1]];
+ by('blockRows').innerHTML=obstacles.map(([name])=>`<div><span>${name}</span><i aria-hidden="true"><em></em></i><b></b></div>`).join('');
+ function bars(){const strict=by('strictCount').checked,key=strict?2:1,total=strict?28:36;
+  [...by('blockRows').children].forEach((row,i)=>{const n=obstacles[i][key],bar=row.querySelector('em');bar.style.width=100*n/total+'%';bar.style.setProperty('--size',100*total/n+'%');row.querySelector('b').textContent=n+' 人'});
+  headlines[1]=`提到时间困难的比预算不足的多 ${obstacles[0][key]-obstacles[1][key]} 人`;if(page===1)by('factorTitle').textContent=headlines[1];
+  by('blockNote').textContent=`第 16 题 · ${total} 人，旅行经历或计划中的阻碍（多选） · 已排除 1 人不适用${strict?'及 8 人超选':'，含 8 人超选'}。`;
+ }
+ by('strictCount').onchange=bars;bars();
  const axes=[...plot.querySelectorAll('.axisName')],series=plot.querySelectorAll('.series');
  function pick(i){document.getElementById('value').textContent=`${names[i]}　理想 ${weights[0][i]}%　现实 ${weights[1][i]}%`;axes.forEach((el,j)=>{el.setAttribute('fill',j===i?'white':'#bbb');el.setAttribute('font-weight',j===i?'700':'400')})}
  axes.forEach((el,i)=>{el.setAttribute('tabindex','0');for(const node of [el,...plot.querySelectorAll(`[data-index="${i}"]`)])for(const ev of ['mouseenter','focus','click'])node.addEventListener(ev,()=>pick(i))});pick(2);
@@ -585,7 +695,7 @@ function draw(el){if(!el.isConnected||!el.offsetWidth||!el.offsetHeight)return;c
 function wake(){if(!frame&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(animate)}
 function animate(now){frame=0;if(document.hidden||document.body.classList.contains('plainText'))return;while(rings.length&&now-rings[0].time>1300)rings.shift();let more=false;for(const [el,p] of active)if(seen.has(el)&&!el.closest('[inert],[hidden]')){gpu(p,p.canvas,now,el);more=true}if(more)wake()}
 motion.addEventListener('change',()=>{for(const el of seen)draw(el)});
-function scan(root){if(root.nodeType!==1||root.closest('script,style,canvas,svg,.asciiRun,textarea,input,option'))return;const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(walk.nextNode()){const n=walk.currentNode;if(n.data.trim()&&!n.parentElement.closest('script,style,canvas,svg,.asciiRun,textarea,input,option,#ideal,#actual'))nodes.push(n)}for(const n of nodes){const span=document.createElement('span');span.className='asciiRun';n.replaceWith(span);span.append(n);visible.observe(span);ro.observe(span)}}
+function scan(root){if(root.nodeType!==1||root.closest('script,style,canvas,svg,.asciiRun,textarea,input,option'))return;const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(walk.nextNode()){const n=walk.currentNode;if(n.data.trim()&&!n.parentElement.closest('script,style,canvas,svg,.asciiRun,textarea,input,option,#ideal,#actual,.chapters,#blockPanel,#flowPanel'))nodes.push(n)}for(const n of nodes){const span=document.createElement('span');span.className='asciiRun';n.replaceWith(span);span.append(n);visible.observe(span);ro.observe(span)}}
 function radar(el){const box=el.getBBox();if(!box.width)return;const w=Math.ceil(box.width)+6,h=Math.ceil(box.height)+6,p=build(w,h,18,s=>{s.font=getComputedStyle(el).fontWeight+' '+getComputedStyle(el).fontSize+' "Microsoft YaHei",sans-serif';s.textBaseline='middle';s.textAlign='center';s.fillText(el.textContent,w/2,h/2,w-4)},el.getAttribute('fill')==='white'?'#ffffff':'#e3d6fa');let img=el._sprite;if(!img){img=document.createElementNS('http://www.w3.org/2000/svg','image');img.style.pointerEvents='none';el.after(img);el._sprite=img}for(const [k,v] of Object.entries({x:box.x-3,y:box.y-3,width:w,height:h,href:p.out.toDataURL()}))img.setAttribute(k,v);el.style.opacity=0}
 scan(document.body);const whenNear=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){whenNear.unobserve(e.target);if(e.target.id==='factors')document.querySelectorAll('#factorPlot text').forEach(radar);else setupField(e.target)}},{rootMargin:'160px'});whenNear.observe(document.getElementById('factors'));for(const input of document.querySelectorAll('#vote input'))whenNear.observe(input);
 function setupField(field){const refresh=()=>{if(document.activeElement===field||!field.clientWidth)return;const w=field.clientWidth-32,h=26;const glyph=build(w,h,16,s=>{s.font='16px Consolas,Microsoft YaHei,monospace';s.textBaseline='middle';s.fillText(field.value||field.placeholder,1,13)},field.value?'#ffffff':'#b9accc');field.style.backgroundImage='url('+glyph.out.toDataURL()+')';field.classList.add('textured');field.style.backgroundSize=w+'px 26px';field.style.backgroundRepeat='no-repeat';field.style.backgroundPosition='15px center'};field.addEventListener('blur',refresh);field.addEventListener('input',refresh);field.form.addEventListener('reset',()=>requestAnimationFrame(refresh));new ResizeObserver(refresh).observe(field);refresh()}
